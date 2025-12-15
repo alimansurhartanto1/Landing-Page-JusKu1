@@ -1,0 +1,715 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&family=Lemon&family=Patua+One&family=Poppins:wght@200;400;500;600;700;800;900&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    min-height: 115vh;
+    overflow-x: hidden;
+    position: relative; 
+}
+
+/* ==================================== */
+/* MOBILE FIRST (DEFAULT STYLES: < 768px) */
+/* ==================================== */
+
+/* --- NAVIGASI (Selalu Menyamping & Responsif) --- */
+nav{
+    width: 100%;
+    height: 10vh; 
+}
+
+nav .wrapper{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    /* Logo kiri, Link kanan di mobile */
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 5%; 
+    overflow-x: auto; 
+}
+
+nav .wrapper .logo img{
+    width: 60px; /* Ukuran default logo mobile */
+    height: auto;
+}
+
+nav .wrapper .links{
+    display: flex; /* WAJIB: Link selalu menyamping */
+    align-items: center;
+    gap: 10px; 
+    flex-shrink: 1; 
+}
+
+nav .wrapper .links a{
+    color: black;
+    text-decoration: none;
+    margin: 0 5px; 
+    position: relative;
+    font-size: 0.9rem; /* Ukuran lebih kecil untuk mobile */
+}
+
+/* Efek Hover Garis Bawah */
+nav .wrapper .links a::before{
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 3px; 
+    background-color: #288315;
+    width: 0%;
+    transition: 0.3s ease;
+}
+nav .wrapper .links a:hover::before{
+    width: 100%;
+}
+
+
+/* --- SECTION UTAMA (Tumpukan Vertikal) - MOBILE --- */
+section{
+    width: 100%;
+    min-height: 120vh; 
+    display: flex;
+    flex-direction: column; /* Konten -> Gambar Utama */
+    align-items: center; 
+    padding: 15px 5%; 
+    text-align: center;
+    position: relative;
+}
+
+section .content{
+    width: 100%; 
+    order: 1; /* Konten di atas */
+    margin-bottom: 20px;
+}
+
+section .content h1 span{
+  color: #007146;
+}
+
+section .content p{
+  
+}
+
+section .content button{
+    font-size: 1.2rem;
+    width: 200px;
+    height: 50px;
+    background: #007146;
+    border-radius:10px ;
+    color: white;
+    font-weight: 700;
+    margin: 1.5rem 1 1 4.5rem;
+    transition: 0.3s linear;
+}
+
+section .content button:hover{
+    color: #007146;
+    background-color: transparent;
+    border: none;
+    box-shadow: 3px 3px black;
+    border-right: 2px solid #007146 ;
+    border-bottom: 2px solid #007146 ;
+}
+
+section .image{
+    width: 100%;
+    height: 400px; 
+    position: absolute;
+    order: 2; /* Gambar Utama di bawah Konten */
+    display: flex; 
+    top: 30%;
+    right: 40%;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling Gambar Utama (Terpusat, Sedikit Lebih Besar Responsif) */
+section .image .box{
+  position: absolute;
+    background: #007146;
+    width: 75vw; /* Ukuran berdasarkan 80% Viewport Width */
+    height: 75vw; 
+    max-width: 380px; /* Batasi ukuran agar tidak terlalu besar di mobile landscape */
+    max-height: 380px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Menengahkan lingkaran */
+    border-radius: 100%;
+    opacity: 1; 
+    transition: 0.3s ease-in;
+}
+
+section .image .box img{
+    max-width: 80%;
+    height: auto;
+    margin: -50px 0 0 0; 
+    transform: none; 
+}
+
+/* --- IMAGE LINKS (Di bawah Section Utama, Sejajar Menyamping) --- */
+.img-links{
+  width: 90%; 
+    height: auto;
+    position: absolute; 
+    bottom: -145px; 
+    left:-8%;
+    transform: translateX(-8%);
+    margin: 40px auto 60px auto; /* Kunci: margin: auto untuk sentra horizontal */
+    display: flex; 
+    justify-content: space-around;
+    
+}
+
+.img-links a{
+    width: 10%; /* Memastikan thumbnail membagi lebar secara proporsional */
+    height: 10%;
+    margin: 0;
+    transition: 0.2s linear;
+    text-align: center;
+}
+.img-links a img{
+    width: 180px;
+    height: auto;
+}
+
+section .image .green{
+    opacity: 1;
+    transform: rotate(0deg);
+    filter: drop-shadow(2px 2px 50px #007146);
+    
+}
+section .image .green img{
+    height: 300px;
+    margin: -25px;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px #128C7E);
+
+}
+
+section .image .orange img{
+    height: 310px;
+    margin: -35px;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+section .image .orange{
+    opacity: 0;
+    background: #a6661a;
+    transform: rotate(-90deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+
+
+section .image .pink {
+    opacity: 0;
+    transform: rotate(-90deg);
+    background-color: #91116a;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+section .image .pink img{
+    transform: rotate(-30deg);
+    position: center;
+    height: 300px;
+    margin:  -20px;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+
+
+
+/* --- WHATSAPP CTA (Responsif) --- */
+.whatsapp-cta {
+     
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    bottom: -100px;
+    background-color: #25D366;
+    color: white;
+    padding: 10px 15px; 
+    border-radius: 50px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    z-index: 1000;
+}
+.whatsapp-cta i {
+    font-size: 20px;
+}
+.cta-text {
+    font-weight: bold;
+    font-size: 14px; 
+}
+.whatsapp-cta:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+
+/* ==================================== */
+/* MEDIA QUERY: TABLET (min-width: 768px) */
+/* ==================================== */
+
+@media screen and (min-width: 768px) {
+
+nav{
+    width: 100%;
+    height: 10%;
+}
+
+nav .wrapper{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav .wrapper .logo img{
+    width: 100%;
+    height: 70%;
+    margin-top: 7%;
+
+}
+
+nav .wrapper .links{
+    display: flex;
+    align-items: center;
+}
+
+nav .wrapper .links a{
+    color: black;
+    text-decoration: none;
+    margin: 0 25px;
+    position: relative;
+    font-size: 2rem;
+}
+
+nav .wrapper .links a::before{
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 4px;
+    background-color: #288315;
+    width: 0%;
+    transition: 0.3s ease;
+}
+
+nav .wrapper .links a:hover::before{
+    width: 100%;
+}
+
+/* Section start */
+
+section{
+    width: 100%;
+    min-height: 120vh; 
+    display: flex;
+    flex-direction: column; /* Konten -> Gambar Utama */
+    align-items: center; 
+    padding: 15px 5%; 
+    padding-top: 50px;
+    text-align: center;
+    position: relative;
+}
+
+section .content{
+    width: 100%; 
+    order: 1; /* Konten di atas */
+    margin-top: 20px;
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+section .content h1{
+  font-size: 6rem;
+}
+
+section .content h1 span{
+  color: #007146;
+  margin-top: 30px;
+}
+
+section .content p{
+  font-size: 3rem;
+}
+
+section .content button{
+    font-size: 2rem;
+    width: 290px;
+    height: 90px;
+    background: #007146;
+    border-radius:19px ;
+    color: white;
+    font-weight: 700;
+    margin: 40px auto 0 auto;
+    transition: 0.3s linear;
+}
+
+section .content button:hover{
+    color: #007146;
+    background-color: transparent;
+    border: none;
+    box-shadow: 3px 3px black;
+    border-right: 2px solid #007146 ;
+    border-bottom: 2px solid #007146 ;
+}
+
+section .image{
+    width: 100%;
+    height: 400px; 
+    position: absolute;
+    order: 2; /* Gambar Utama di bawah Konten */
+    display: flex; 
+    top: 45%;
+    left: -19%;
+    justify-content: center;
+    align-items: center;
+    transform: translate(-50%, -50%);
+}
+
+/* Styling Gambar Utama (Terpusat, Sedikit Lebih Besar Responsif) */
+section .image .box{
+  position: absolute;
+    background: #007146;
+    width: 75vw; /* Ukuran berdasarkan 80% Viewport Width */
+    height: 75vw; 
+    max-width: 650px; /* Batasi ukuran agar tidak terlalu besar di mobile landscape */
+    max-height: 650px;
+    top: 50%;
+    left: 35%;
+    transform: translate(-35%, -35%); /* Menengahkan lingkaran */
+    border-radius: 130%;
+    opacity: 1; 
+    transition: 0.3s ease-in;
+}
+
+section .image .box img{
+    max-width: 80%;
+    height: auto;
+    margin: -50px 0 0 0; 
+    transform: none; 
+}
+
+/* --- IMAGE LINKS (Di bawah Section Utama, Sejajar Menyamping) --- */
+.img-links{
+  width: 50%; 
+    height: auto;
+    position: absolute; 
+    bottom: 100px; 
+    left: 8%;
+    transform: translateX(8%);
+    display: flex; 
+    justify-content: space-between;
+    
+}
+
+.img-links a{
+    width: ,-5%%; /* Memastikan thumbnail membagi lebar secara proporsional */
+    height: -5%;
+    margin: 0;
+    transition: 0.2s linear;
+    text-align: center;
+}
+.img-links a img{
+    width: 300px;
+    height: auto;
+}
+
+section .image .green{
+    opacity: 1;
+    transform: rotate(0deg);
+    filter: drop-shadow(2px 2px 50px #007146);
+    
+}
+section .image .green img{
+    height: 700px;
+    margin: ;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px #007146);
+
+}
+
+section .image .orange img{
+    height: 730px;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+section .image .orange{
+    opacity: 0;
+    background: #a6661a;
+    transform: rotate(-90deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+
+
+section .image .pink {
+    opacity: 0;
+    transform: rotate(-90deg);
+    background-color: #91116a;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+section .image .pink img{
+    transform: rotate(-30deg);
+    height: 720px;
+    margin: -35px;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+
+
+/* --- WHATSAPP CTA (Responsif) --- */
+.whatsapp-cta {
+    position: absolute;
+    bottom: 60px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #25D366;
+    color: white;
+    padding: 34px 56px; 
+    border-radius: 50px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    z-index: 1000;
+}
+.whatsapp-cta i {
+    font-size: 2rem;
+}
+.cta-text {
+    font-weight: bold;
+    font-size: 2rem; 
+}
+.whatsapp-cta:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+
+
+/* ==================================== */
+/* MEDIA QUERY: DESKTOP/PC (min-width: 1024px) */
+/* ==================================== */
+
+@media screen and (min-width: 1024px) {
+
+
+nav{
+    width: 100%;
+    height: 10%;
+}
+
+nav .wrapper{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav .wrapper .logo img{
+    width: 40%;
+    height: 90%;
+    margin-top: 7%;
+
+}
+
+nav .wrapper .links{
+    display: flex;
+    align-items: center;
+}
+
+nav .wrapper .links a{
+    color: black;
+    text-decoration: none;
+    margin: 0 25px;
+    position: relative;
+    font-size: 2.4rem;
+}
+
+nav .wrapper .links a::before{
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    height: 4px;
+    background-color: #288315;
+    width: 0%;
+    transition: 0.3s ease;
+}
+
+nav .wrapper .links a:hover::before{
+    width: 100%;
+}
+
+/* Section start */
+
+section{
+    width: 100%;
+    min-height: 95vh; 
+    display: flex;
+    flex-direction: column; /* Konten -> Gambar Utama */
+    align-items: center; 
+    padding: 15px 5%; 
+    text-align: center;
+    position: relative;
+}
+
+section .content{
+    width: 50%;
+    text-align: left;
+    justify-content: center;
+    position: absolute;
+    display:flex;
+    flex-direction: column;
+}
+
+section .content h1{
+    font-size: 4.5rem;
+    margin: 0 0 1rem 0;
+}
+
+section .content h1 span{
+    color: #007146;
+    font-size: 5rem;
+    font-weight: 800;
+    
+}
+
+section .content p{
+    font-size: 2rem;
+    margin: 1rem 0 0 0;
+}
+
+section .content button{
+    font-size: 1.2rem;
+    width: 200px;
+    height: 50px;
+    background: #007146;
+    border-radius:10px ;
+    color: white;
+    font-weight: 700;
+    transition: 0.3s linear;
+}
+
+section .content button:hover{
+    color: #007146;
+    background-color: transparent;
+    border: none;
+    box-shadow: 3px 3px black;
+    border-right: 2px solid #007146 ;
+    border-bottom: 2px solid #007146 ;
+}
+
+section .image{
+    width: 100%;
+    height: 400px; 
+    position: absolute;
+    order: 2; /* Gambar Utama di bawah Konten */
+    display: flex; 
+    top: -5%;
+    left: 25%;
+    justify-content: center;
+    align-items: center;
+}
+
+section .image .box{
+    position: absolute;
+    background: #007146;
+    width: 800px;
+    height: 800px;
+    right: -580px;
+    bottom: -300px;
+    border-radius: 100%;
+    pointer-events: none;
+    transition:0.3s ease-in ;
+}
+
+section .image .box img{
+    width: 300px;
+    height: 450px;
+    margin: -150px 0 0 0;
+}
+
+section .image .green{
+    opacity: 1;
+    transform: rotate(0deg);
+    filter: drop-shadow(2px 2px 50px #007146);
+    
+}
+section .image .green img{
+    width: 330px;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px #007146);
+}
+
+section .image .orange img{
+    width: 330px;
+    transform: rotate(-20deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+section .image .orange{
+    opacity: 0;
+    background: #a6661a;
+    transform: rotate(-90deg);
+    filter: drop-shadow(2px 2px 50px orange);
+}
+
+
+section .image .pink {
+    opacity: 0;
+    transform: rotate(-90deg);
+    background-color: #91116a;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+section .image .pink img{
+    transform: rotate(-30deg);
+    height: 520px;
+    margin: -130px 0 0 -20px;
+    filter: drop-shadow(2px 2px 50px pink);
+}
+
+
+/* lower images */
+
+.img-links{
+  position: absolute;
+  display:flex;
+  justify-content: space-around;
+  bottom:130px;
+  left: 80%;
+    width: auto;
+    height: 10vh
+    margin: 0;
+  
+}
+whatsapp-cta {
+    position: absolute;
+    bottom: -400px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #25D366;
+    color: white;
+    padding: 10px 15px; 
+    border-radius: 50px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    z-index: 1000;
+}
+.whatsapp-cta i {
+    font-size: 20px;
+}
+.cta-text {
+    font-weight: bold;
+    font-size: 14px; 
+}
+.whatsapp-cta:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+}
